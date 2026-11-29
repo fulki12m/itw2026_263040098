@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Z-Gamer | FPS Streamer</title>
+    <style>
+      /*
+      TODO: Tulis CSS-mu di sini!
+      Pastikan memenuhi semua REQUIREMENTS di atas.
+      */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(to bottom, rgb(66, 0, 0), rgb(101, 0, 0));
+        color: white;
+      }
+
+      .top-banner {
+        background: linear-gradient(to right, #ffe8d1, #fce5ce);
+        color: #333;
+        font-size: 12px;
+        font-weight: bold;
+        height: 40px;
+        text-align: center;
+        line-height: 40px;
+        box-shadow: 1px 4px 6px rgba(0, 0, 0, 0.1);
+        text-shadow: 1px 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .navbar {
+        height: 40px;
+        background-color: rgb(36, 0, 0);
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        line-height: 40px;
+        padding: 0 30px;
+        border-bottom: 2px solid rgb(40, 40, 40);
+      }
+
+      .nav-logo {
+        font-weight: bold;
+        float: left;
+        text-decoration: none;
+      }
+
+      .nav-menu {
+        color: whitesmoke;
+        float: right;
+        display: flex;
+        font-weight: bold;
+        list-style: none;
+        gap: 15px;
+      }
+
+      .nav-menu a {
+        position: relative;
+        color: whitesmoke;
+        text-decoration: none;
+        padding-bottom: 5px;
+      }
+
+      .nav-menu a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        background-color: blue;
+        transition: width 0.3s ease;
+      }
+
+      .nav-menu a:hover::after {
+        width: 100%;
+      }
+
+      main {
+        width: 90%;
+        max-width: 1000px;
+        margin: 40px auto;
+      }
+
+      .bio-card {
+        background-color: #6d0000;
+        width: 900px;
+        margin: 50px auto 50px;
+        border-radius: 19px;
+        padding: 25px;
+        border: 3px solid #5a0101;
+        box-shadow: 0 10px 20px rgb(27, 0, 0);
+        overflow: hidden;
+      }
+
+      .bio-img {
+        width: 180px;
+        height: 180px;
+        margin-right: 20px;
+        margin-bottom: 10px;
+        border: 5px solid #a60101;
+        border-radius: 12px;
+      }
+
+      .float-left {
+        float: left;
+      }
+
+      .text-clip {
+        padding-top: 20px;
+        padding-bottom: 20px;
+        font-size: 30px;
+        color: transparent;
+        background-image: linear-gradient(to right, blue, yellow);
+        background-clip: text;
+        font-weight: 800;
+      }
+
+      .card-container {
+        position: relative;
+        border: 5px solid white;
+        border-radius: 15px;
+        width: 500px;
+        height: 500px;
+        margin: 20px auto;
+        box-shadow: 0 2px 18px white;
+      }
+
+      .profile-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+
+      .badge {
+        position: absolute;
+        top: 19px;
+        right: 19px;
+        background-color: red;
+        padding: 10px 15px;
+        border: 1px solid #a60101;
+        font-weight: bold;
+        font-size: 15px;
+        border-radius: 10px;
+      }
+
+      .schedule-container {
+        width: 800px;
+        background-color: #360000;
+        padding: 20px 30px;
+        text-align: center;
+        margin: 50px auto;
+        border: 1.5px solid #840000;
+        border-radius: 10px;
+      }
+
+      .list-schedule {
+        list-style: none;
+      }
+
+      .blue {
+        color: blue;
+      }
+
+      .current-streaming {
+        padding-top: 10px;
+        padding-bottom: 30px;
+        font-size: 20px;
+        text-align: center;
+      }
+
+      .list-2 {
+        margin-bottom: 8px;
+        padding: 10px;
+        text-align: center;
+        font-size: 15px;
+        transition: 0.3s;
+      }
+
+      .list-2:nth-child(even) {
+        background-color: #570808;
+        border-radius: 6px;
+      }
+
+      .list-2:hover {
+        transform: scale(1.03);
+        color: #9393fd;
+      }
+
+      main .gallery {
+        text-align: center;
+      }
+
+      main .gallery h3 {
+        text-align: left;
+        margin-bottom: 30px;
+        border-left: 6px solid #a60101;
+        padding-left: 15px;
+      }
+
+      main .gallery .video-item {
+        display: inline-block;
+        width: 23%;
+        margin: 1%;
+        background-color: #360000;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #920000;
+        text-align: left;
+        transition: 0.3s;
+      }
+
+      main .gallery .video-item:hover {
+        box-shadow: 0 10px 20px rgba(255, 152, 152, 0.3);
+        transform: translateY(-5px);
+        cursor: pointer;
+      }
+
+      main .gallery:has(.video-item:hover) .video-item:not(:hover) {
+        opacity: 0.5;
+        filter: grayscale(80%);
+      }
+
+      main .gallery .video-item img {
+        width: 100%;
+        height: 120%;
+        object-fit: cover;
+      }
+
+      main .gallery .video-item .video-info {
+        padding: 15px;
+      }
+      main .gallery .video-item .video-info h4 {
+        font-size: 13px;
+        margin-bottom: 8px;
+      }
+
+      main .gallery .video-item .video-info p {
+        font-size: 11px;
+        color: #fa4242;
+      }
+
+      .chat-btn {
+        position: fixed;
+        bottom: 35px;
+        right: 35px;
+        height: 70px;
+        width: 70px;
+        background-color: #c00000;
+        color: white;
+        border-radius: 50%;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 32px;
+        text-align: center;
+        line-height: 70px;
+        box-shadow: 0 15px 30px rgb(0 0 0 / 0.4);
+        transition: 0.3s;
+      }
+
+      .chat-btn:hover {
+        background-color: #ab0000;
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Promo Banner -->
+    <div class="top-banner">
+      🚀 NEW MERCH DROP! USE CODE "ZPRO" FOR 20% OFF ALL HOODIES.
+    </div>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <a href="#" class="nav-logo">Z-GAMER</a>
+      <ul class="nav-menu">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Videos</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </nav>
+    <main>
+      <!-- About Section -->
+      <section class="bio-card">
+        <img
+          src="https://picsum.photos/id/65/300/300"
+          alt="Z-Gamer Profile"
+          class="bio-img float-left"
+        />
+        <h2 class="text-clip">The Legend of Z-Gamer</h2>
+        <p>
+          Halo, saya Z-Gamer! Seorang veteran FPS yang sudah bergelut di dunia
+          kompetitif sejak tahun 2018. Perjalanan karier saya dimulai dari
+          sebuah warnet kecil hingga akhirnya bisa membangun komunitas gaming
+          terbesar. Di sini, kita tidak hanya bermain game, tapi belajar
+          bagaimana cara mendominasi setiap pertandingan dengan taktik yang
+          cerdas dan eksekusi yang presisi. Bergabunglah dengan perjalanan saya,
+          dan mari kita tunjukkan pada dunia apa artinya menjadi seorang
+          pro-player sejati!
+        </p>
+      </section>
+      <!-- Profile Status -->
+      <section class="card-container">
+        <figure class="profile-wrapper">
+          <span class="badge">● LIVE NOW</span>
+          <img
+            src="https://picsum.photos/id/96/800/800"
+            alt="Main Profile Display"
+          />
+        </figure>
+      </section>
+      <!-- Weekly Schedule -->
+      <section class="schedule-container">
+        <h3 class="current-streaming">🎮 Current Streaming Schedule</h3>
+        <ul class="list-schedule">
+          <li class="list-2">
+            Senin: <span class="blue"> <b>19.00 - 22.00</b></span> (Ranked
+            Grind)
+          </li>
+          <li class="list-2">
+            Rabu: <span class="blue"> <b>19.00 - 22.00</b></span> (Aim Training)
+          </li>
+          <li class="list-2">
+            Jumat: <span class="blue"> <b>20.00 - Late</b></span> (Horror Night
+            Special)
+          </li>
+          <li class="list-2">
+            Sabtu: <span class="blue"> <b>15.00 - 18.00</b></span> (Community
+            Tournament)
+          </li>
+        </ul>
+      </section>
+      <!-- Highlights Gallery -->
+      <section class="gallery">
+        <h3>Latest Highlights</h3>
+        <figure class="video-item">
+          <img src="https://picsum.photos/id/101/400/250" alt="Clip 1" />
+          <figcaption class="video-info">
+            <h4>Crazy 360 No Scope!</h4>
+            <p>1.2M Views • 12 hours ago</p>
+          </figcaption>
+        </figure>
+        <figure class="video-item">
+          <img src="https://picsum.photos/id/102/400/250" alt="Clip 2" />
+          <figcaption class="video-info">
+            <h4>New Meta? Best Weapon!</h4>
+            <p>850K Views • 1 day ago</p>
+          </figcaption>
+        </figure>
+        <figure class="video-item">
+          <img src="https://picsum.photos/id/103/400/250" alt="Clip 3" />
+          <figcaption class="video-info">
+            <h4>Clutch Master: 1 vs 4</h4>
+            <p>2.4M Views • 3 days ago</p>
+          </figcaption>
+        </figure>
+        <figure class="video-item">
+          <img src="https://picsum.photos/id/104/400/250" alt="Clip 4" />
+
+           
+
+          <figcaption class="video-info">
+            <h4>Top 5 Stream Fails</h4>
+            <p>400K Views • 1 week ago</p>
+          </figcaption>
+        </figure>
+      </section>
+    </main>
+    <!-- Chat Button -->
+    <a href="#" class="chat-btn" title="Join Discord Support">💬</a>
+  </body>
+</html>
