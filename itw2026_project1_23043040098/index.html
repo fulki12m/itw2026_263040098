@@ -1,17 +1,323 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
-  <h2>About Me</h2>
-  <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p>
-  <h2>My Skills</h2>
-  <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p>
-  <h2>My Projects</h2>
-  <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p>
-  
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Muhammad Fulki Al-Rasyid — Informatics Student</title>
+    <meta
+      name="description"
+      content="Portfolio of Muhammad Fulki Al-Rasyid, a first-semester Informatics student at Universitas Pasundan."
+    />
+    <!-- Memanggil file CSS (semua tampilan ada di style.css) -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <!-- BODY: semua yang tampil di layar -->
+  <body>
+    <!-- ================= NAVBAR (menu atas) =================
+         href="#about" artinya: lompat ke elemen yang id-nya "about" -->
+    <nav>
+      <div class="wrap nav-isi">
+        <a href="#home" class="logo">FULKI<span>.</span></a>
+        <div class="menu">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#archive">Archive</a>
+          <a href="#contact">Contact</a>
+          <span class="cv">CV · coming soon</span>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- ================= HOME ================= -->
+      <section id="home">
+        <div class="wrap hero">
+          <div>
+            <p class="kecil">Hello, I'm</p>
+            <h1>Muhammad Fulki<br />Al-Rasyid</h1>
+            <p class="role">Informatics Student</p>
+            <p class="abu">Learning to build what I once only imagined.</p>
+
+            <!-- class="tombol" dipakai bersama untuk bentuk tombol;
+                 class="utama" menambah gaya tombol putih -->
+            <p class="aksi">
+              <a class="tombol utama" href="#projects">Explore My Work →</a>
+              <a class="tombol" href="#contact">Let's Connect</a>
+            </p>
+            <p class="status">● Currently learning Informatics</p>
+          </div>
+
+          <!-- figure + figcaption = gambar beserta keterangannya -->
+          <figure class="foto">
+            <!-- alt = teks pengganti jika gambar gagal muncul (juga untuk pembaca layar) -->
+            <img
+              src="foto.jpg"
+              alt="Muhammad Fulki Al-Rasyid sitting outdoors in the evening, holding a white cat"
+            />
+            <figcaption>
+              <span>INFORMATICS / 01</span>
+              <span>UNPAS</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ================= ABOUT ================= -->
+      <section id="about">
+        <div class="wrap">
+          <h2>About me</h2>
+          <p class="intro">
+            I'm a first-semester Informatics student at Universitas Pasundan, currently exploring
+            how technology works and what I can build with it.
+          </p>
+
+          <!-- <details> = kotak yang bisa dibuka/ditutup TANPA JavaScript.
+               Teks di <summary> adalah tombolnya. -->
+          <details class="buka">
+            <summary>Read My Story</summary>
+            <div class="cerita">
+              <p>
+                Fulki has been close to computers since he was little. His dad can fix computers,
+                laptops, and sometimes phones, so that world was always around the house.
+              </p>
+              <p>
+                Since elementary school, computers and laptops have been part of his life. At first,
+                they were just for playing games. One game that really stuck with him was
+                <strong>Growtopia</strong>.
+              </p>
+              <p>Then the curiosity kicked in:</p>
+              <p class="tanya">How does a game like this actually work?</p>
+              <p class="tanya">How do people make bots?</p>
+              <p class="tanya">How can so many accounts run on one computer?</p>
+              <p class="tanya">How can a website hold that many people?</p>
+              <p class="tanya">Where is the server, really?</p>
+              <p class="tanya">How does YouTube make money?</p>
+              <p class="tanya">How does YouTube know what I want to watch?</p>
+              <p>
+                That curiosity slowly turned into an interest in technology. In high school, he
+                became more sure that Informatics was the path.
+              </p>
+              <p>
+                Not because he already knew everything. Because there was still so much he didn't
+                understand, and that's exactly what made him choose Teknik Informatika.
+              </p>
+              <p>
+                Now, in semester 1, he's still at the very beginning. Still learning the
+                fundamentals. Still trying different things. Still looking for the field that fits
+                him best.
+              </p>
+              <p>
+                But one thing is clear:
+                <strong
+                  >he wants to understand how things work, and eventually build something of his
+                  own.</strong
+                >
+              </p>
+            </div>
+          </details>
+
+          <div class="why">
+            <div>
+              <h3>Why Informatics?</h3>
+              <p class="abu">
+                Fulki dreams of working remotely with companies or clients abroad. He wants a tech
+                career that doesn't eat his days in traffic, so he still has time for his family.
+                One reason he picked Informatics is that it opens global opportunities.
+              </p>
+            </div>
+            <p class="sorot">Technology is not limited by borders.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CURRENTLY EXPLORING ================= -->
+      <section id="exploring">
+        <div class="wrap">
+          <h2>Currently exploring</h2>
+          <p class="abu">
+            Everything here is still in the exploring stage. I'm trying things out, not claiming to
+            be good at them yet.
+          </p>
+          <!-- <ul> = daftar tanpa urutan, <li> = satu item daftar -->
+          <ul class="kartu-daftar">
+            <li>Game Development <span>exploring</span></li>
+            <li>Cybersecurity <span>exploring</span></li>
+            <li>UI/UX <span>exploring</span></li>
+            <li>Web Development <span>exploring</span></li>
+            <li>Programming Fundamentals <span>exploring</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= SKILLS ================= -->
+      <section id="skills">
+        <div class="wrap">
+          <h2>Skills &amp; tools</h2>
+          <div class="dua-kolom">
+            <div>
+              <h3>Currently learning</h3>
+              <ul class="baris-daftar">
+                <li>HTML <span class="label">Beginner</span></li>
+                <li>CSS <span class="label">Beginner</span></li>
+                <li>Programming Fundamentals <span class="label">Learning</span></li>
+                <li>Python <span class="label">Beginner</span></li>
+                <li>UI/UX <span class="label">Learning</span></li>
+                <li>Cybersecurity <span class="label">Learning</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Tools</h3>
+              <ul class="baris-daftar">
+                <li>Roblox Studio <span class="label">Using</span></li>
+                <li>Visual Studio Code <span class="label">Using</span></li>
+                <li>Canva <span class="label">Using</span></li>
+                <li>Microsoft Office <span class="label">Using</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROJECTS ================= -->
+      <section id="projects">
+        <div class="wrap">
+          <h2>Selected projects</h2>
+
+          <!-- <article> = satu konten yang berdiri sendiri (di sini: satu project) -->
+          <article class="project">
+            <p class="status">● Work in progress</p>
+            <h3>Roblox Live Interactive Game</h3>
+            <p class="abu">
+              A Roblox project created as an interactive experience for livestreaming, designed to
+              experiment with viewer interaction, gameplay systems, and live entertainment.
+            </p>
+            <p class="tools">
+              <span>Roblox Studio</span>
+              <span>Visual Studio Code</span>
+              <span>AI-assisted development</span>
+            </p>
+
+            <details class="buka">
+              <summary>View details</summary>
+              <h4>Purpose</h4>
+              <p>Creating an interactive Roblox experience for livestream content.</p>
+              <h4>Current progress</h4>
+              <p>Currently in development. No demo is available yet.</p>
+              <h4>What I'm learning from this project</h4>
+              <p>
+                This project isn't only about the final result. It's about the process: how game
+                systems fit together, how viewers can take part in something live, and how to keep
+                going when things break.
+              </p>
+            </details>
+          </article>
+
+          <p class="abu">More projects coming soon.</p>
+        </div>
+      </section>
+
+      <!-- ================= ARCHIVE ================= -->
+      <section id="archive">
+        <div class="wrap">
+          <h2>Learning archive</h2>
+          <p class="abu">A place to document the things I learn, build, break, and rebuild.</p>
+
+          <!-- class="selesai" / "jalan" / "nanti" mengatur warna titik di garis -->
+          <div class="timeline">
+            <div class="item selesai">
+              <h3>Day 01 <span class="label">STARTED</span></h3>
+              <p class="abu">Starting Informatics</p>
+            </div>
+            <div class="item jalan">
+              <h3>First website <span class="label">IN PROGRESS</span></h3>
+              <p class="abu">My first steps into building for the web.</p>
+            </div>
+            <div class="item nanti">
+              <h3>First programming project <span class="label">UPCOMING</span></h3>
+              <p class="abu">Learning how logic becomes something that actually works.</p>
+            </div>
+            <div class="item jalan">
+              <h3>First Roblox system <span class="label">IN PROGRESS</span></h3>
+              <p class="abu">Experimenting with game systems and interactive experiences.</p>
+            </div>
+            <div class="item nanti">
+              <h3>First cybersecurity experiment <span class="label">UPCOMING</span></h3>
+              <p class="abu">
+                Starting to understand how systems can be protected, tested, and explored.
+              </p>
+            </div>
+            <p class="abu">More entries coming as I learn.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= GOALS ================= -->
+      <section id="goals">
+        <div class="wrap">
+          <h2>Where I'm heading</h2>
+          <ul class="baris-daftar goals">
+            <li>Become a programmer</li>
+            <li>Build personal projects</li>
+            <li>Explore cybersecurity</li>
+            <li>Improve English</li>
+            <li>Work remotely with international teams</li>
+            <li>Eventually work in a major technology company</li>
+          </ul>
+          <p class="abu">Still figuring it out. That's part of the journey.</p>
+        </div>
+      </section>
+
+      <!-- ================= QUOTE ================= -->
+      <!-- <blockquote> = kutipan -->
+      <blockquote class="kutipan" lang="id">
+        “Jangan takut untuk gagal karena kegagalan adalah proses untuk menuju kesuksesan.”
+      </blockquote>
+
+      <!-- ================= CONTACT ================= -->
+      <section id="contact">
+        <div class="wrap dua-kolom">
+          <div>
+            <h2>Let's connect</h2>
+            <p class="abu">
+              Still learning, still building, and always curious about what's next.
+            </p>
+          </div>
+          <ul class="baris-daftar">
+            <!-- target="_blank" = buka di tab baru.
+                 rel="noopener noreferrer" = pengaman standar untuk link keluar -->
+            <li>
+              <a href="https://www.instagram.com/fulss_" target="_blank" rel="noopener noreferrer"
+                >Instagram <span class="label">@fulss_</span></a
+              >
+            </li>
+            <li>
+              <a href="https://www.tiktok.com/@rrssyyd" target="_blank" rel="noopener noreferrer"
+                >TikTok <span class="label">@rrssyyd</span></a
+              >
+            </li>
+            <li>
+              <a href="https://github.com/fulki12m" target="_blank" rel="noopener noreferrer"
+                >GitHub <span class="label">fulki12m</span></a
+              >
+            </li>
+            <!-- Discord tidak punya link, jadi cukup teks username -->
+            <li>Discord <span class="label">fulushh</span></li>
+            <li>Email <span class="label">Coming soon</span></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <div class="wrap footer-isi">
+        <span>© 2026 <strong>Muhammad Fulki Al-Rasyid</strong></span>
+        <span>Built while learning.</span>
+        <span>Informatics Student @ Universitas Pasundan</span>
+      </div>
+    </footer>
+  </body>
 </html>
